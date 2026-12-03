@@ -13,13 +13,13 @@ chrome.runtime.onInstalled.addListener(() => {
     chrome.contextMenus.create({
       id: CURRENT_TAB_MENU_ID,
       parentId: MENU_GROUP_ID,
-      title: "在当前标签页打开",
+      title: "搜索",
       contexts: ["selection"]
     });
     chrome.contextMenus.create({
       id: NEW_TAB_MENU_ID,
       parentId: MENU_GROUP_ID,
-      title: "在新标签页打开",
+      title: "在新标签搜索",
       contexts: ["selection"]
     });
   });
