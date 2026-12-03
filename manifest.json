@@ -11,5 +11,12 @@
   "permissions": ["contextMenus"],
   "background": {
     "service_worker": "service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content-script.js"],
+      "run_at": "document_idle"
+    }
   }
 }
