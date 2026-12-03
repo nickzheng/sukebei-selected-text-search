@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Sukebei Selected Text Search",
+  "version": "1.0.0",
+  "description": "Search Sukebei Nyaa for selected text from the context menu.",
+  "permissions": ["contextMenus"],
+  "background": {
+    "service_worker": "service-worker.js"
+  }
+}
