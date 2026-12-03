@@ -35,10 +35,23 @@ chrome.contextMenus.onClicked.addListener((info) => {
   url.searchParams.set("f", "0");
   url.searchParams.set("c", "0_0");
   url.searchParams.set("q", info.selectionText.trim());
-  if (info.menuItemId === CURRENT_TAB_MENU_ID && info.tab?.id !== undefined) {
-    chrome.tabs.update(info.tab.id, { url: url.toString() });
+  const searchUrl = url.toString();
+
+  if (info.menuItemId === CURRENT_TAB_MENU_ID) {
+    if (info.tab?.id !== undefined) {
+      chrome.tabs.update(info.tab.id, { url: searchUrl });
+      return;
+    }
+
+    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+      if (tabs[0]?.id !== undefined) {
+        chrome.tabs.update(tabs[0].id, { url: searchUrl });
+      } else {
+        chrome.tabs.create({ url: searchUrl });
+      }
+    });
     return;
   }
 
-  chrome.tabs.create({ url: url.toString() });
+  chrome.tabs.create({ url: searchUrl });
 });
