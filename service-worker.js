@@ -2,7 +2,7 @@ const MENU_GROUP_ID = "sukebei-search-group";
 const CURRENT_TAB_MENU_ID = "sukebei-search-current-tab";
 const NEW_TAB_MENU_ID = "sukebei-search-new-tab";
 const SEARCH_URL = "https://sukebei.nyaa.si/";
-const DRAG_SEARCH_MESSAGE = "search-dropped-selection";
+const FLOATING_SEARCH_MESSAGE = "search-selected-text";
 
 function createSearchUrl(searchText) {
   const url = new URL(SEARCH_URL);
@@ -36,7 +36,7 @@ chrome.runtime.onInstalled.addListener(() => {
 
 chrome.runtime.onMessage.addListener((message, sender) => {
   if (
-    message?.type !== DRAG_SEARCH_MESSAGE ||
+    message?.type !== FLOATING_SEARCH_MESSAGE ||
     typeof message.text !== "string" ||
     !message.text.trim() ||
     sender.tab?.id === undefined
